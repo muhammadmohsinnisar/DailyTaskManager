@@ -83,5 +83,16 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.play.services.auth)
     implementation(libs.firebase.firestore.ktx)
+    
+    // Testing dependencies
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.mockito.kotlin)
+    testImplementation(libs.arch.core.testing)
+    testImplementation(libs.coroutines.test)
+    testImplementation(libs.turbine)
+    testImplementation(kotlin("test"))
+    
+    androidTestImplementation(libs.mockito.kotlin)
+    androidTestImplementation(libs.coroutines.test)
 
 }
