@@ -61,12 +61,12 @@ fun TaskCategory.getLabel(): String {
 
 fun TaskCategory.getIcon(): ImageVector {
     return when (this) {
-        TaskCategory.WORK -> Icons.Default.Work
+        TaskCategory.WORK -> Icons.Default.Build
         TaskCategory.PERSONAL -> Icons.Default.Person
-        TaskCategory.HEALTH -> Icons.Default.FavoriteBorder
-        TaskCategory.FINANCE -> Icons.Default.AttachMoney
+        TaskCategory.HEALTH -> Icons.Default.Favorite
+        TaskCategory.FINANCE -> Icons.Default.Home
         TaskCategory.SHOPPING -> Icons.Default.ShoppingCart
-        TaskCategory.EDUCATION -> Icons.Default.School
+        TaskCategory.EDUCATION -> Icons.Default.Info
     }
 }
 

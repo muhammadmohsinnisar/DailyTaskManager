@@ -32,11 +32,11 @@ class TaskViewModel(private val repository: TaskRepository) : ViewModel() {
     var searchQuery by mutableStateOf("")
         private set
 
-    var selectedCategory by mutableStateOf<TaskCategory?>(null)
-        private set
+    private var _selectedCategory by mutableStateOf<TaskCategory?>(null)
+    val selectedCategory: TaskCategory? get() = _selectedCategory
 
-    var selectedPriority by mutableStateOf<TaskPriority?>(null)
-        private set
+    private var _selectedPriority by mutableStateOf<TaskPriority?>(null)
+    val selectedPriority: TaskPriority? get() = _selectedPriority
 
     var showArchived by mutableStateOf(false)
         private set
@@ -49,8 +49,8 @@ class TaskViewModel(private val repository: TaskRepository) : ViewModel() {
         _isLoading.value = true
         repository.listenToTasks(
             includeArchived = showArchived,
-            category = selectedCategory,
-            priority = selectedPriority,
+            category = _selectedCategory,
+            priority = _selectedPriority,
             onTasksChanged = { updatedTasks ->
                 _tasks.clear()
                 _tasks.addAll(updatedTasks)
@@ -139,12 +139,12 @@ class TaskViewModel(private val repository: TaskRepository) : ViewModel() {
     }
 
     fun setSelectedCategory(category: TaskCategory?) {
-        selectedCategory = category
+        _selectedCategory = category
         loadTasks()
     }
 
     fun setSelectedPriority(priority: TaskPriority?) {
-        selectedPriority = priority
+        _selectedPriority = priority
         loadTasks()
     }
 

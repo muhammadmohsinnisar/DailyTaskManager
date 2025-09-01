@@ -67,7 +67,7 @@ class TaskViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Then
-        verify(mockRepository).addTask(argThat { task ->
+        verify(mockRepository).addTask(argThat<Task> { task ->
             task.title == title &&
             task.description == description &&
             task.priority == priority &&
@@ -112,7 +112,7 @@ class TaskViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Then
-        verify(mockRepository).updateTask(argThat { it.done == true })
+        verify(mockRepository).updateTask(argThat<Task> { task -> task.done == true })
     }
 
     @Test

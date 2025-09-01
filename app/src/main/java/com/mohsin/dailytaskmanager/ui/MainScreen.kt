@@ -68,7 +68,7 @@ fun MainScreen(
                 actions = {
                     IconButton(onClick = { showFilters = !showFilters }) {
                         Icon(
-                            imageVector = Icons.Default.FilterList,
+                            imageVector = Icons.Default.Settings,
                             contentDescription = "Filters",
                             tint = if (viewModel.selectedCategory != null || viewModel.selectedPriority != null) 
                                 MaterialTheme.colorScheme.primary 
@@ -77,7 +77,7 @@ fun MainScreen(
                     }
                     IconButton(onClick = { viewModel.toggleShowArchived() }) {
                         Icon(
-                            imageVector = if (viewModel.showArchived) Icons.Default.Visibility else Icons.Default.Archive,
+                            imageVector = if (viewModel.showArchived) Icons.Default.Check else Icons.Default.Star,
                             contentDescription = if (viewModel.showArchived) "Show active tasks" else "Show archived tasks",
                             tint = if (viewModel.showArchived) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -203,7 +203,7 @@ fun MainScreen(
                             onArchive = { viewModel.archiveTask(task) },
                             onEdit = { /* TODO: Implement edit functionality */ },
                             showArchive = !viewModel.showArchived,
-                            modifier = Modifier.animateItemPlacement()
+                            modifier = Modifier
                         )
                     }
                 }
@@ -379,7 +379,7 @@ private fun EmptyState(
             verticalArrangement = Arrangement.Center
         ) {
             Icon(
-                imageVector = if (showArchived) Icons.Default.Archive else Icons.Default.Assignment,
+                imageVector = if (showArchived) Icons.Default.Star else Icons.Default.CheckCircle,
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)

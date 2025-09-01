@@ -75,7 +75,7 @@ class TaskRepositoryTest {
         taskRepository.addTask(task)
         
         // Then
-        verify(mockDocumentRef).set(argThat { task ->
+        verify(mockDocumentRef).set(argThat<Task> { task ->
             task.id == "generated-task-id" &&
             task.title == "Test Task" &&
             task.description == "Test Description" &&
@@ -101,7 +101,7 @@ class TaskRepositoryTest {
         
         // Then
         verify(mockCollectionRef).document(existingId)
-        verify(mockDocumentRef).set(argThat { it.id == existingId })
+        verify(mockDocumentRef).set(argThat<Task> { task -> task.id == existingId })
     }
     
     @Test
@@ -135,10 +135,10 @@ class TaskRepositoryTest {
         
         // Then
         verify(mockCollectionRef).document(taskId)
-        verify(mockDocumentRef).set(argThat { 
-            it.title == "Updated Task" && 
-            it.description == "Updated Description" && 
-            it.done == true
+        verify(mockDocumentRef).set(argThat<Task> { task ->
+            task.title == "Updated Task" && 
+            task.description == "Updated Description" && 
+            task.done == true
         })
     }
     
@@ -171,6 +171,6 @@ class TaskRepositoryTest {
         
         // Then
         verify(mockCollectionRef).document(taskId)
-        verify(mockDocumentRef).set(argThat { it.isArchived == true })
+        verify(mockDocumentRef).set(argThat<Task> { task -> task.isArchived == true })
     }
 }

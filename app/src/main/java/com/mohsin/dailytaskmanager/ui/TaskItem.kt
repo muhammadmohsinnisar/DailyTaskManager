@@ -185,7 +185,7 @@ fun TaskItem(
                             ) {
                                 Icon(
                                     imageVector = if (dueDate.isOverdue() && !task.done) 
-                                        Icons.Default.Warning else Icons.Default.Schedule,
+                                        Icons.Default.Warning else Icons.Default.DateRange,
                                     contentDescription = "Due date",
                                     tint = if (dueDate.isOverdue() && !task.done) 
                                         MaterialTheme.colorScheme.error 
@@ -256,7 +256,7 @@ fun TaskItem(
                                 modifier = Modifier.size(24.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Archive,
+                                    imageVector = Icons.Default.Star,
                                     contentDescription = "Archive task",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
