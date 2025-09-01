@@ -1,3 +1,5 @@
+package com.mohsin.dailytaskmanager.models
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.NavHostController
@@ -14,7 +16,7 @@ fun AuthCheck(navController: NavHostController) {
                 popUpTo("login") { inclusive = true }
             }
         } else {
-            navController.navigate("login") {
+            navController.navigate(Routes.LOGIN) {
                 popUpTo("auth_check") { inclusive = true }
             }
         }

@@ -1,6 +1,6 @@
 package com.mohsin.dailytaskmanager
 
-import AuthCheck
+import com.mohsin.dailytaskmanager.models.AuthCheck
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
